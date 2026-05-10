@@ -1,0 +1,117 @@
+# Greedy Algorithms
+# 1. Dijkstra Algorithm
+# 2. Job Scheduling
+# Menu Driven Program
+
+import heapq
+
+
+# ---------------- Dijkstra ----------------
+
+def dijkstra():
+
+    graph = {}
+    n = int(input("Enter number of vertices: "))
+
+    for i in range(n):
+        v = input("Enter vertex: ")
+        graph[v] = []
+
+    e = int(input("Enter number of edges: "))
+
+    for i in range(e):
+
+        u = input("Source: ")
+        v = input("Destination: ")
+        w = int(input("Weight: "))
+
+        graph[u].append((v, w))
+        graph[v].append((u, w))
+
+    start = input("Enter starting vertex: ")
+
+    dist = {i: float('inf') for i in graph}
+    dist[start] = 0
+
+    pq = [(0, start)]
+
+    while pq:
+
+        d, node = heapq.heappop(pq)
+
+        for neigh, weight in graph[node]:
+
+            new_dist = d + weight
+
+            if new_dist < dist[neigh]:
+
+                dist[neigh] = new_dist
+                heapq.heappush(pq, (new_dist, neigh))
+
+    print("\nShortest Distances:")
+
+    for i in dist:
+        print(start, "->", i, "=", dist[i])
+
+
+# ---------------- Job Scheduling ----------------
+
+def job_scheduling():
+
+    jobs = []
+
+    n = int(input("Enter number of jobs: "))
+
+    for i in range(n):
+
+        job = input("Job ID: ")
+        deadline = int(input("Deadline: "))
+        profit = int(input("Profit: "))
+
+        jobs.append((job, deadline, profit))
+
+    jobs.sort(key=lambda x: x[2], reverse=True)
+
+    max_deadline = max(j[1] for j in jobs)
+
+    slots = [-1] * max_deadline
+    total_profit = 0
+
+    for job, deadline, profit in jobs:
+
+        for i in range(deadline - 1, -1, -1):
+
+            if slots[i] == -1:
+
+                slots[i] = job
+                total_profit += profit
+                break
+
+    print("\nSelected Jobs:", slots)
+    print("Maximum Profit:", total_profit)
+
+
+# ---------------- Main Menu ----------------
+
+while True:
+
+    print("\n1. Dijkstra Algorithm")
+    print("2. Job Scheduling")
+    print("3. Exit")
+
+    ch = int(input("Enter choice: "))
+
+    match ch:
+
+        case 1:
+            dijkstra()
+
+        case 2:
+            job_scheduling()
+
+        case 3:
+            print("Program Ended")
+            break
+
+        case _:
+            print("Invalid Choice")

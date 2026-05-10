@@ -1,0 +1,400 @@
+# Greedy Algorithms - Menu Driven Program
+
+import heapq
+
+# ---------------------------------------------------
+# 1. Selection Sort
+# ---------------------------------------------------
+
+def selection_sort():
+
+    arr = list(map(int, input("Enter elements: ").split()))
+
+    n = len(arr)
+
+    for i in range(n):
+
+        min_index = i
+
+        for j in range(i + 1, n):
+
+            if arr[j] < arr[min_index]:
+                min_index = j
+
+        arr[i], arr[min_index] = arr[min_index], arr[i]
+
+    print("Sorted Array:", arr)
+
+
+# ---------------------------------------------------
+# 2. Minimum Spanning Tree (Simple Greedy)
+# ---------------------------------------------------
+
+def simple_mst():
+
+    vertices = int(input("Enter number of vertices: "))
+    edges = int(input("Enter number of edges: "))
+
+    graph = {}
+
+    for i in range(vertices):
+        graph[i] = []
+
+    print("Enter edges (u v weight):")
+
+    for i in range(edges):
+
+        u, v, w = map(int, input().split())
+
+        graph[u].append((v, w))
+        graph[v].append((u, w))
+
+    visited = set()
+
+    start = 0
+
+    visited.add(start)
+
+    print("Edges in MST:")
+
+    while len(visited) < vertices:
+
+        minimum = float('inf')
+        x = y = 0
+
+        for node in visited:
+
+            for neighbour, weight in graph[node]:
+
+                if neighbour not in visited and weight < minimum:
+
+                    minimum = weight
+                    x = node
+                    y = neighbour
+
+        print(x, "-", y, "=", minimum)
+
+        visited.add(y)
+
+
+# ---------------------------------------------------
+# 3. Single Source Shortest Path
+# ---------------------------------------------------
+
+def shortest_path():
+
+    vertices = int(input("Enter number of vertices: "))
+    edges = int(input("Enter number of edges: "))
+
+    graph = {}
+
+    for i in range(vertices):
+        graph[i] = []
+
+    print("Enter edges (u v weight):")
+
+    for i in range(edges):
+
+        u, v, w = map(int, input().split())
+
+        graph[u].append((v, w))
+        graph[v].append((u, w))
+
+    start = int(input("Enter source vertex: "))
+
+    distance = [float('inf')] * vertices
+
+    distance[start] = 0
+
+    pq = [(0, start)]
+
+    while pq:
+
+        dist, node = heapq.heappop(pq)
+
+        for neighbour, weight in graph[node]:
+
+            new_dist = dist + weight
+
+            if new_dist < distance[neighbour]:
+
+                distance[neighbour] = new_dist
+
+                heapq.heappush(pq, (new_dist, neighbour))
+
+    print("Shortest Distances:")
+
+    for i in range(vertices):
+
+        print(start, "to", i, "=", distance[i])
+
+
+# ---------------------------------------------------
+# 4. Job Scheduling
+# ---------------------------------------------------
+
+def job_scheduling():
+
+    n = int(input("Enter number of jobs: "))
+
+    jobs = []
+
+    print("Enter JobID Deadline Profit")
+
+    for i in range(n):
+
+        job_id = input("Job ID: ")
+        deadline = int(input("Deadline: "))
+        profit = int(input("Profit: "))
+
+        jobs.append((job_id, deadline, profit))
+
+    jobs.sort(key=lambda x: x[2], reverse=True)
+
+    max_deadline = max(jobs, key=lambda x: x[1])[1]
+
+    slots = [-1] * (max_deadline + 1)
+
+    total_profit = 0
+
+    for job in jobs:
+
+        job_id, deadline, profit = job
+
+        for j in range(deadline, 0, -1):
+
+            if slots[j] == -1:
+
+                slots[j] = job_id
+
+                total_profit += profit
+
+                break
+
+    print("Selected Jobs:")
+
+    for i in range(1, len(slots)):
+
+        if slots[i] != -1:
+            print(slots[i], end=" ")
+
+    print("\nTotal Profit:", total_profit)
+
+
+# ---------------------------------------------------
+# 5. Prim's Algorithm
+# ---------------------------------------------------
+
+def prims_algorithm():
+
+    vertices = int(input("Enter number of vertices: "))
+
+    graph = [[0] * vertices for _ in range(vertices)]
+
+    edges = int(input("Enter number of edges: "))
+
+    print("Enter edges (u v weight):")
+
+    for i in range(edges):
+
+        u, v, w = map(int, input().split())
+
+        graph[u][v] = w
+        graph[v][u] = w
+
+    selected = [False] * vertices
+
+    selected[0] = True
+
+    print("Edges in MST:")
+
+    edge_count = 0
+
+    while edge_count < vertices - 1:
+
+        minimum = 9999
+        x = y = 0
+
+        for i in range(vertices):
+
+            if selected[i]:
+
+                for j in range(vertices):
+
+                    if not selected[j] and graph[i][j]:
+
+                        if minimum > graph[i][j]:
+
+                            minimum = graph[i][j]
+                            x = i
+                            y = j
+
+        print(x, "-", y, "=", graph[x][y])
+
+        selected[y] = True
+
+        edge_count += 1
+
+
+# ---------------------------------------------------
+# 6. Kruskal Algorithm
+# ---------------------------------------------------
+
+def find(parent, i):
+
+    if parent[i] == i:
+        return i
+
+    return find(parent, parent[i])
+
+
+def union(parent, x, y):
+
+    parent[x] = y
+
+
+def kruskal_algorithm():
+
+    vertices = int(input("Enter number of vertices: "))
+    edges = int(input("Enter number of edges: "))
+
+    graph = []
+
+    print("Enter edges (u v weight):")
+
+    for i in range(edges):
+
+        u, v, w = map(int, input().split())
+
+        graph.append((u, v, w))
+
+    graph.sort(key=lambda x: x[2])
+
+    parent = []
+
+    for i in range(vertices):
+        parent.append(i)
+
+    print("Edges in MST:")
+
+    count = 0
+    i = 0
+
+    while count < vertices - 1:
+
+        u, v, w = graph[i]
+
+        i += 1
+
+        x = find(parent, u)
+        y = find(parent, v)
+
+        if x != y:
+
+            print(u, "-", v, "=", w)
+
+            union(parent, x, y)
+
+            count += 1
+
+
+# ---------------------------------------------------
+# 7. Dijkstra Algorithm
+# ---------------------------------------------------
+
+def dijkstra_algorithm():
+
+    vertices = int(input("Enter number of vertices: "))
+    edges = int(input("Enter number of edges: "))
+
+    graph = {}
+
+    for i in range(vertices):
+        graph[i] = []
+
+    print("Enter edges (u v weight):")
+
+    for i in range(edges):
+
+        u, v, w = map(int, input().split())
+
+        graph[u].append((v, w))
+        graph[v].append((u, w))
+
+    start = int(input("Enter source vertex: "))
+
+    distance = [float('inf')] * vertices
+
+    distance[start] = 0
+
+    pq = [(0, start)]
+
+    while pq:
+
+        dist, node = heapq.heappop(pq)
+
+        for neighbour, weight in graph[node]:
+
+            new_dist = dist + weight
+
+            if new_dist < distance[neighbour]:
+
+                distance[neighbour] = new_dist
+
+                heapq.heappush(pq, (new_dist, neighbour))
+
+    print("Shortest Distances:")
+
+    for i in range(vertices):
+
+        print(start, "to", i, "=", distance[i])
+
+
+# ---------------------------------------------------
+# Main Menu
+# ---------------------------------------------------
+
+while True:
+
+    print("\n----- GREEDY ALGORITHMS -----")
+
+    print("1. Selection Sort")
+    print("2. Minimum Spanning Tree")
+    print("3. Single Source Shortest Path")
+    print("4. Job Scheduling")
+    print("5. Prim's Algorithm")
+    print("6. Kruskal Algorithm")
+    print("7. Dijkstra Algorithm")
+    print("8. Exit")
+
+    choice = int(input("Enter your choice: "))
+
+    match choice:
+
+        case 1:
+            selection_sort()
+
+        case 2:
+            simple_mst()
+
+        case 3:
+            shortest_path()
+
+        case 4:
+            job_scheduling()
+
+        case 5:
+            prims_algorithm()
+
+        case 6:
+            kruskal_algorithm()
+
+        case 7:
+            dijkstra_algorithm()
+
+        case 8:
+            print("Program Ended")
+            break
+
+        case _:
+            print("Invalid Choice")

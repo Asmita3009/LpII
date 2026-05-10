@@ -1,0 +1,115 @@
+# Simple A* Algorithm for 8 Puzzle using Manhattan Distance
+
+from queue import PriorityQueue
+
+goal = [[1,2,3],
+        [4,5,6],
+        [7,8,0]]
+
+
+# Heuristic Function
+def heuristic(state):
+
+    h = 0
+
+    for i in range(3):
+        for j in range(3):
+
+            value = state[i][j]
+
+            if value != 0:
+
+                goal_x = (value - 1) // 3
+                goal_y = (value - 1) % 3
+
+                h += abs(i - goal_x) + abs(j - goal_y)
+
+    return h
+
+
+# Find blank space
+def find_blank(state):
+
+    for i in range(3):
+        for j in range(3):
+
+            if state[i][j] == 0:
+                return i, j
+
+
+# Generate next states
+def next_states(state):
+
+    states = []
+
+    x, y = find_blank(state)
+
+    moves = [(-1,0), (1,0), (0,-1), (0,1)]
+
+    for dx, dy in moves:
+
+        nx = x + dx
+        ny = y + dy
+
+        if 0 <= nx < 3 and 0 <= ny < 3:
+
+            temp = [row[:] for row in state]
+
+            temp[x][y], temp[nx][ny] = temp[nx][ny], temp[x][y]
+
+            states.append(temp)
+
+    return states
+
+
+# A* Algorithm
+def astar(start):
+
+    pq = PriorityQueue()
+
+    pq.put((heuristic(start), start))
+
+    visited = []
+
+    while not pq.empty():
+
+        h, current = pq.get()
+
+        print()
+
+        for row in current:
+            print(row)
+
+        # Goal check
+        if current == goal:
+
+            print("\nGoal State Reached")
+            return
+
+        visited.append(current)
+
+        # Generate child states
+        for state in next_states(current):
+
+            if state not in visited:
+
+                pq.put((heuristic(state), state))
+
+
+# Main Program
+start = []
+
+print("Enter Puzzle State")
+print("Use 0 for blank")
+
+for i in range(3):
+
+    row = list(map(int, input().split()))
+    start.append(row)
+
+astar(start)
+
+# input: 
+# 1 3 6
+# 5 0 2
+# 4 7 8

@@ -1,0 +1,113 @@
+# Elementary AI Chatbot using Python
+# Application: Student Help Desk Chatbot
+
+import datetime
+
+
+def chatbot():
+
+    print("======================================")
+    print("      STUDENT HELP DESK CHATBOT")
+    print("======================================")
+    print("Type 'exit' anytime to close chatbot.\n")
+
+    student_name = input("Enter your name: ")
+
+    print("\nHello", student_name + "!")
+    print("Welcome to the college help desk.")
+    print("You can ask queries related to:")
+    print("Admissions, Courses, Fees, Hostel, Placements, Scholarships")
+    print("-------------------------------------------------------------")
+
+    while True:
+
+        user_query = input("\nYou: ").lower()
+
+        # Exit condition
+        if user_query == "exit":
+            print("Bot: Thank you for using the chatbot.")
+            print("Bot: Visit Again!")
+            break
+
+        # Greeting
+        elif "hello" in user_query or "hi" in user_query:
+            print("Bot: Hello! How can I help you today?")
+
+        # Asking bot name
+        elif "your name" in user_query:
+            print("Bot: My name is Student Help Desk Chatbot.")
+
+        # Admission information
+        elif "admission" in user_query:
+            print("Bot: Admissions are open for all engineering branches.")
+            print("Bot: Students can apply online through the college portal.")
+            print("Bot: Required documents include marksheets and ID proof.")
+
+        # Course details
+        elif "course" in user_query or "branch" in user_query:
+            print("Bot: Available courses are:")
+            print("Bot: Computer Engineering")
+            print("Bot: Artificial Intelligence and Data Science")
+            print("Bot: Information Technology")
+            print("Bot: Mechanical Engineering")
+            print("Bot: Civil Engineering")
+
+        # Fees structure
+        elif "fee" in user_query or "fees" in user_query:
+            print("Bot: Annual fees range from ₹90,000 to ₹1,30,000 depending on the branch.")
+
+        # Hostel facility
+        elif "hostel" in user_query:
+            print("Bot: Hostel facility is available for boys and girls.")
+            print("Bot: Wi-Fi and mess facilities are included.")
+
+        # Placement details
+        elif "placement" in user_query or "job" in user_query:
+            print("Bot: Top companies like TCS, Infosys, and Wipro visit the campus.")
+            print("Bot: Average placement package is ₹5 LPA.")
+
+        # Scholarship details
+        elif "scholarship" in user_query:
+            print("Bot: Merit scholarships and government scholarships are available.")
+
+        # Library queries
+        elif "library" in user_query:
+            print("Bot: The college library contains books, journals, and digital resources.")
+            print("Bot: Library timing is 8 AM to 6 PM.")
+
+        # Sports queries
+        elif "sports" in user_query or "games" in user_query:
+            print("Bot: Indoor and outdoor sports facilities are available for students.")
+
+        # Contact information
+        elif "contact" in user_query or "help" in user_query:
+            print("Bot: Help Desk Number: 1800-111-222")
+            print("Bot: Email: helpdesk@college.com")
+
+        # Date query
+        elif "date" in user_query:
+            current_date = datetime.datetime.now().strftime("%d-%m-%Y")
+            print("Bot: Today's date is", current_date)
+
+        # Time query
+        elif "time" in user_query:
+            current_time = datetime.datetime.now().strftime("%H:%M:%S")
+            print("Bot: Current time is", current_time)
+
+        # Thank you message
+        elif "thank you" in user_query or "thanks" in user_query:
+            print("Bot: You're welcome!")
+
+        # Bye message
+        elif "bye" in user_query:
+            print("Bot: Goodbye! Have a great day.")
+            break
+
+        # Unknown queries
+        else:
+            print("Bot: Sorry, I could not understand your query.")
+            print("Bot: Please ask queries related to admissions, fees, hostel, placements, etc.")
+
+
+# Main Program
+chatbot()

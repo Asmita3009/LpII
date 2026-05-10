@@ -1,0 +1,106 @@
+from collections import deque
+
+graph = {}
+
+# ----------- Add edge (undirected) -----------
+def add_edge(u, v):
+    if u not in graph:
+        graph[u] = []
+    if v not in graph:
+        graph[v] = []
+    graph[u].append(v)
+    graph[v].append(u)
+
+# ----------- DFS (Recursive) -----------
+def dfs_recursive(node, visited, traversal):
+    visited.add(node)
+    traversal.append(node)
+
+    for neighbor in graph[node]:
+        if neighbor not in visited:
+            dfs_recursive(neighbor, visited, traversal)
+
+def dfs_search():
+    start = input("Enter start node: ")
+    target = input("Enter element to search: ")
+
+    visited = set()
+    traversal = []
+
+    dfs_recursive(start, visited, traversal)
+
+    print("DFS Traversal:", " -> ".join(traversal))
+
+    if target in traversal:
+        print("Element found using DFS")
+    else:
+        print("Element not found")
+
+# ----------- BFS -----------
+def bfs(start):
+    visited = set()
+    queue = deque([start])
+    traversal = []
+
+    while queue:
+        node = queue.popleft()
+
+        if node not in visited:
+            visited.add(node)
+            traversal.append(node)
+
+            for neighbor in graph[node]:
+                if neighbor not in visited:
+                    queue.append(neighbor)
+
+    return traversal
+
+def bfs_search():
+    start = input("Enter start node: ")
+    target = input("Enter element to search: ")
+
+    traversal = bfs(start)
+
+    print("BFS Traversal:", " -> ".join(traversal))
+
+    if target in traversal:
+        print("Element found using BFS")
+    else:
+        print("Element not found")
+
+# ----------- Input Graph (OUTSIDE SWITCH) -----------
+def create_graph():
+    n = int(input("Enter number of edges: "))
+    for _ in range(n):
+        u, v = input("Enter edge (u v): ").split()
+        add_edge(u, v)
+
+# ----------- Menu (Switch Case) -----------
+def menu():
+    while True:
+        print("\n1. DFS Search")
+        print("2. BFS Search")
+        print("3. Exit")
+
+        choice = int(input("Enter choice: "))
+
+        switch = {
+            1: dfs_search,
+            2: bfs_search,
+            3: exit_program
+        }
+
+        func = switch.get(choice, invalid_choice)
+        func()
+
+# ----------- Helpers -----------
+def exit_program():
+    print("Exiting...")
+    exit()
+
+def invalid_choice():
+    print("Invalid choice")
+
+# ----------- Main -----------
+create_graph()   # Graph input taken once
+menu() 

@@ -1,0 +1,68 @@
+# Constraint Satisfaction Problem (CSP)
+# N-Queen Problem using Backtracking and Branch & Bound
+
+def print_board(board, n):
+    print("\nSolution Board:\n")
+    
+    for i in range(n):
+        for j in range(n):
+            if board[i] == j:
+                print("Q", end=" ")
+            else:
+                print(".", end=" ")
+        print()
+
+
+def solve_nqueen(n):
+
+    # board[i] = column position of queen in row i
+    board = [-1] * n
+
+    # Branch and Bound helper arrays
+    columns = [False] * n
+    diag1 = [False] * (2 * n - 1)   # row - col + (n-1)
+    diag2 = [False] * (2 * n - 1)   # row + col
+
+    def backtrack(row):
+
+        # All queens placed
+        if row == n:
+            return True
+
+        # Try each column
+        for col in range(n):
+
+            d1 = row - col + (n - 1)
+            d2 = row + col
+
+            # Check constraints
+            if not columns[col] and not diag1[d1] and not diag2[d2]:
+
+                # Place queen
+                board[row] = col
+                columns[col] = True
+                diag1[d1] = True
+                diag2[d2] = True
+
+                # Recursive call
+                if backtrack(row + 1):
+                    return True
+
+                # Backtracking
+                board[row] = -1
+                columns[col] = False
+                diag1[d1] = False
+                diag2[d2] = False
+
+        return False
+
+    if backtrack(0):
+        print_board(board, n)
+    else:
+        print("No solution exists.")
+
+
+# Main Program
+n = int(input("Enter value of N: "))
+
+solve_nqueen(n)
